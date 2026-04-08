@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="GlobalEd Connect - Learn. Innovate. Succeed. Premium Hybrid Digital Education Platform">
+    <meta name="keywords" content="digital education, freelancing, e-commerce, AI training, Pakistan education">
+    <title>GlobalEd Connect - Learn. Innovate. Succeed.</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #004080;
+            --secondary: #008080;
+            --accent: #FFB800;
+            --light: #f0f8ff;
+            --dark: #1a1a1a;
+            --text: #444;
+            --border: #ddd;
+            --shadow: 0 10px 40px rgba(0,64,128,0.15);
+            --shadow-sm: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #fafafa;
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* HEADER & NAV */
+        header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            padding: 10px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: var(--shadow);
+        }
+
+        .header-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 0;
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            font-weight: 700;
+        }
+
+        .logo-img {
+            width: 50px;
+            height: 50px;
+            object-fit: contain;
+            border-radius: 50%;
+            background: white;
+            padding: 2px;
+        }
+
+        .logo-text h1 {
+            font-size: 24px;
+            margin: 0;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+        }
+
+        .logo-text p {
+            font-size: 11px;
+            opacity: 0.9;
+            margin: 0;
+            font-weight: 500;
+            color: var(--accent);
+        }
+
+        nav {
+            display: flex;
+            gap: 35px;
+            list-style: none;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 14px;
+            transition: all 0.3s ease;
+            padding: 8px 0;
+            border-bottom: 2px solid transparent;
+        }
+
+        nav a:hover {
+            border-bottom-color: var(--accent);
+        }
+
+        /* HERO */
+        .hero {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            padding: 100px 20px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 400px;
+            height: 400px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 50%;
+            z-index: 0;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero h2 {
+            font-size: 48px;
+            font-weight: 800;
+            margin-bottom: 20px;
+            line-height: 1.2;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .hero p {
+            font-size: 18px;
+            opacity: 0.95;
+            margin-bottom: 35px;
+            line-height: 1.7;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 14px 40px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 14px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: var(--primary);
+            box-shadow: 0 8px 25px rgba(255,184,0,0.3);
+        }
+
+        .btn-secondary {
+            background: rgba(255,255,255,0.2);
+            color: white;
+            border: 2px solid white;
+        }
+
+        /* STATS SECTION */
+        .stats-section {
+            background: white;
+            padding: 60px 20px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 42px;
+            font-weight: 800;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        /* FOUNDER SECTION */
+        .founder-section {
+            padding: 80px 20px;
+            background: white;
+            border-top: 5px solid var(--accent);
+        }
+
+        .founder-content {
+            display: grid;
+            grid-template-columns: 350px 1fr;
+            gap: 60px;
+            align-items: center;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .founder-image img {
+            width: 100%;
+            height: 450px;
+            object-fit: cover;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+            border: 8px solid var(--accent);
+        }
+
+        .founder-info h2 {
+            font-size: 36px;
+            font-weight: 800;
+            color: var(--primary);
+            margin-bottom: 8px;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .founder-title {
+            font-size: 14px;
+            color: var(--accent);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 25px;
+        }
+
+        .credentials-box {
+            background: var(--light);
+            padding: 25px;
+            border-radius: 10px;
+            border-left: 5px solid var(--accent);
+            margin-top: 25px;
+        }
+
+        /* COURSES SECTION */
+        .courses-section {
+            background: white;
+        }
+
+        .track-header {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            margin: 60px 0 35px 0;
+            padding-bottom: 20px;
+            border-bottom: 3px solid var(--accent);
+        }
+
+        .courses-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+            max-width: 1100px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .course-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+            transition: all 0.3s ease;
+            border-top: 5px solid var(--secondary);
+        }
+
+        .course-header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            padding: 25px;
+        }
+
+        /* GROWTH SECTION */
+        .growth-section {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            padding: 80px 20px;
+        }
+
+        .timeline-item {
+            display: grid;
+            grid-template-columns: 180px 1fr;
+            gap: 40px;
+            margin-bottom: 50px;
+            position: relative;
+            padding-left: 40px;
+        }
+
+        /* TRAINING GALLERY */
+        .training-section {
+            background: var(--light);
+            padding: 80px 20px;
+        }
+
+        .gallery-category {
+            margin-bottom: 60px;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .gallery-item {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+            transition: 0.3s;
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-5px);
+        }
+
+        .gallery-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .gallery-info {
+            padding: 15px;
+        }
+
+        .gallery-title {
+            font-weight: 700;
+            color: var(--primary);
+            font-size: 14px;
+        }
+
+        /* CONTACT SECTION */
+        .contact-section {
+            padding: 80px 20px;
+            background: white;
+            text-align: center;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 35px;
+            margin-top: 50px;
+        }
+
+        .contact-item {
+            background: var(--light);
+            padding: 30px;
+            border-radius: 12px;
+        }
+
+        .cta-box {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            padding: 50px;
+            border-radius: 15px;
+            max-width: 800px;
+            margin: 50px auto;
+            text-align: center;
+        }
+
+        footer {
+            background: var(--primary);
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+        }
+
+        @media (max-width: 768px) {
+            nav { display: none; }
+            .founder-content { grid-template-columns: 1fr; }
+            .timeline-item { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="container">
+        <div class="header-inner">
+            <div class="logo-section">
+                <img src="https://i.ibb.co/PGWk2Fd2/logo.png" alt="GlobalEd Logo" class="logo-img">
+                <div class="logo-text">
+                    <h1>GlobalEd Connect</h1>
+                    <p>Learn • Innovate • Succeed</p>
+                </div>
+            </div>
+            <nav>
+                <a href="#about">About</a>
+                <a href="#founder">Founder</a>
+                <a href="#courses">Courses</a>
+                <a href="#growth">Growth</a>
+                <a href="#training">Trainings</a>
+                <a href="#contact">Contact</a>
+            </nav>
+        </div>
+    </div>
+</header>
+
+<section class="hero">
+    <div class="hero-content">
+        <h2>Empower Your Future with Digital Education</h2>
+        <p>Connect with Pakistan's premier hybrid platform for digital skills, e-commerce, and freelancing mastery. Join 5,900+ learners transforming their careers.</p>
+        <div class="hero-buttons">
+            <a href="#courses" class="btn btn-primary">🎓 Explore Courses</a>
+            <a href="#contact" class="btn btn-secondary">📞 Get Started</a>
+        </div>
+    </div>
+</section>
+
+<section class="stats-section">
+    <div class="container">
+        <div class="stats-grid">
+            <div class="stat-item"><div class="stat-number">5,900+</div><div>Enrollments</div></div>
+            <div class="stat-item"><div class="stat-number">3,200+</div><div>Certifications</div></div>
+            <div class="stat-item"><div class="stat-number">PKR 12M+</div><div>2026 Revenue</div></div>
+            <div class="stat-item"><div class="stat-number">40%</div><div>Women Students</div></div>
+        </div>
+    </div>
+</section>
+
+<section class="founder-section" id="founder">
+    <div class="container">
+        <div class="founder-content">
+            <div class="founder-image">
+                <img src="https://i.ibb.co/YTWL4qWq/founder.jpg" alt="Fatima Dayo">
+            </div>
+            <div class="founder-info">
+                <h2>Meet Your Founder</h2>
+                <div class="founder-title">Fatima Dayo</div>
+                <p><strong>Founder & Director, GlobalEd Connect</strong> | Chairperson, English Faculty Aror University</p>
+                <p>An enthusiastic professional with 10+ years of teaching excellence and entrepreneurial leadership. Fatima has a vision to transform education through digital innovation.</p>
+                <div class="credentials-box">
+                    <h4>🏆 Key Credentials</h4>
+                    <p>MPhil English Linguistics • Google Certified • Microsoft Education Expert • U.S. Embassy Trainer • PUAN Executive Member</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="training-section" id="training">
+    <div class="container">
+        <h2 style="text-align: center; color: var(--primary); margin-bottom: 40px; font-family: 'Playfair Display', serif; font-size: 36px;">Our Training Impact</h2>
+
+        <div class="gallery-category">
+            <h3 style="border-bottom: 3px solid var(--accent); padding-bottom: 10px; margin-bottom: 30px; color: var(--primary);">💻 Digital & Online Learning</h3>
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <img src="https://i.ibb.co/JWqRXwFj/online1.jpg" class="gallery-image">
+                    <div class="gallery-info"><div class="gallery-title">Live Interactive Zoom Sessions</div></div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://i.ibb.co/pr6jSPhm/online2.jpg" class="gallery-image">
+                    <div class="gallery-info"><div class="gallery-title">Canvas LMS Integration</div></div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://i.ibb.co/HfJNpFQK/online3.jpg" class="gallery-image">
+                    <div class="gallery-info"><div class="gallery-title">Google Classroom Workspace</div></div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://i.ibb.co/rftgZYRB/online4.jpg" class="gallery-image">
+                    <div class="gallery-info"><div class="gallery-title">Digital Skill Bootcamps</div></div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://i.ibb.co/Z68Mjh1W/online5.jpg" class="gallery-image">
+                    <div class="gallery-info"><div class="gallery-title">One-on-One Mentorship</div></div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://i.ibb.co/nMzwwxmg/online6.jpg" class="gallery-image">
+                    <div class="gallery-info"><div class="gallery-title">Verified E-Certifications</div></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="gallery-category">
+            <h3 style="border-bottom: 3px solid var(--accent); padding-bottom: 10px; margin-bottom: 30px; color: var(--primary);">🏫 Physical Bootcamps & Workshops</h3>
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <img src="https://i.ibb.co/kg8666db/phys1.jpg" class="gallery-image">
+                    <div class="gallery-info"><div class="gallery-title">Sukkur Training Center</div></div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://i.ibb.co/BK7LMpWH/phys2.jpg" class="gallery-image">
+                    <div class="gallery-info"><div class="gallery-title">Hands-on Group Projects</div></div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://i.ibb.co/p6LLzfcz/phys3.jpg" class="gallery-image">
+                    <div class="gallery-info"><div class="gallery-title">Women Empowerment Workshops</div></div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://i.ibb.co/w871sDw/phys4.jpg" class="gallery-image">
+                    <div class="gallery-info"><div class="gallery-title">Career Counseling Seminars</div></div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://i.ibb.co/gFR2BKpQ/phys5.jpg" class="gallery-image">
+                    <div class="gallery-info"><div class="gallery-title">Community Outreach Sindh</div></div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://i.ibb.co/1fJWSmWm/phys6.jpg" class="gallery-image">
+                    <div class="gallery-info"><div class="gallery-title">Presentation Skills Training</div></div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://i.ibb.co/1G5xGM3j/phys7.jpg" class="gallery-image">
+                    <div class="gallery-info"><div class="gallery-title">Industrial Expert Talks</div></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section style="padding: 20px;">
+    <div class="cta-box">
+        <h3>🎓 Admissions Open for 2026!</h3>
+        <p>Join GlobalEd Connect and master the skills of the future.</p>
+        <a href="https://wa.me/923365619456" class="btn btn-primary">Enroll via WhatsApp</a>
+    </div>
+</section>
+
+<section class="contact-section" id="contact">
+    <div class="container">
+        <h2>Contact Information</h2>
+        <div class="contact-grid">
+            <div class="contact-item"><h4>📞 WhatsApp</h4><p>+92 336-5619456</p></div>
+            <div class="contact-item"><h4>📧 Email</h4><p>fatimadayo647@gmail.com</p></div>
+            <div class="contact-item"><h4>📍 Main Hub</h4><p>Sukkur, Sindh</p></div>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <p><strong>GlobalEd Connect</strong> © 2022-2026 | Learn · Innovate · Succeed</p>
+    <p>Training Centers: Sukkur, Hyderabad, Larkana, Khairpur, Moro</p>
+</footer>
+
+</body>
+</html>
